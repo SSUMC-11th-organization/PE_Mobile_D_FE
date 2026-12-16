@@ -8,6 +8,11 @@ abstract final class AppTextStyles {
     fontWeight: FontWeight.w700,
     color: AppColors.black,
   );
+  static const titleMedium = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    color: AppColors.black,
+  );
   static const bodySmall = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w400,

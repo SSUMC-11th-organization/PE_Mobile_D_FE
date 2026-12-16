@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../view_models/auth_view_model.dart';
+import 'about_screen.dart';
 
 // 1. 공용 AppBar 위젯
 class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -91,6 +92,12 @@ class ProfileScreen extends StatelessWidget {
       appBar: CommonAppBar(
         title: '내 프로필',
         actions: [
+          IconButton(
+            tooltip: '앱 정보',
+            color: AppColors.violet,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           TextButton(
             onPressed: () => context.read<AuthViewModel>().logout(),
             child: const Text('로그아웃'),
