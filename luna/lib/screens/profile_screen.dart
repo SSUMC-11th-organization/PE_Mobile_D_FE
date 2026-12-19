@@ -4,8 +4,11 @@ import 'package:provider/provider.dart';
 
 import '../data/models/member_info.dart';
 import '../models/profile_stat.dart';
+import '../theme/app_colors.dart';
 import '../view_models/auth_view_model.dart';
+import '../widgets/common/app_svg_icon.dart';
 import '../widgets/common/movie_log_app_bar.dart';
+import 'about_screen.dart';
 import '../widgets/common/movie_log_button.dart';
 import '../widgets/profile/edit_profile_button.dart';
 import '../widgets/profile/favorite_genres.dart';
@@ -87,6 +90,16 @@ class _ProfileContent extends StatelessWidget {
       appBar: MovieLogAppBar(
         title: '내 프로필',
         actions: [
+          // 앱 정보(TMDB 출처) 진입점. 로그아웃 버튼 왼쪽에 둔다
+          IconButton(
+            tooltip: '앱 정보',
+            onPressed: () => context.push(AboutScreen.routePath),
+            icon: const AppSvgIcon(
+              'assets/icons/info.svg',
+              color: AppColors.primary500,
+              semanticsLabel: '앱 정보',
+            ),
+          ),
           TextButton(
             // 토큰과 member를 지우면 상태가 signedOut이 되고 Router가 /login으로 보낸다
             onPressed: auth.storageCleanupInProgress ? null : auth.logout,
