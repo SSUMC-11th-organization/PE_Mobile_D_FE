@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- release Manifest에는 기본으로 없으므로 직접 선언해야 TMDB·MovieLog API를 호출할 수 있다 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
-        android:label="movielog"
+        android:label="MovieLog"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
