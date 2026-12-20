@@ -32,6 +32,9 @@ import '../screens/favorites_screen.dart';
 import '../view_models/favorites_view_model.dart';
 import '../view_models/paged_movies_view_model.dart';
 import '../screens/movie_search_screen.dart';
+import '../data/services/app_info_service.dart';
+import '../screens/about_screen.dart';
+import '../view_models/about_view_model.dart';
 
 String? authRedirect(AuthStatus status, String location) {
   const publicPaths = {'/login', '/register'};
@@ -150,6 +153,15 @@ class AppRouter {
               path: '/my',
               builder: (context, state) => const ProfileScreen(),
               routes: [
+                GoRoute(
+                  path: 'about',
+                  parentNavigatorKey: rootNavigatorKey,
+                  builder: (context, state) =>
+                      ChangeNotifierProvider<AboutViewModel>(
+                        create: (_) => AboutViewModel(AppInfoService())..load(),
+                        child: const AboutScreen(),
+                      ),
+                ),
                 GoRoute(
                   path: 'ratings',
                   parentNavigatorKey: rootNavigatorKey,
